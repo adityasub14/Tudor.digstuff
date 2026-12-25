@@ -63,7 +63,7 @@ nav{display:flex;gap:8px}
 .owner img{width:60px;height:60px;object-fit:cover;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .owner small{display:block;font-weight:400;color:var(--mist);font-size:13px}
 
-.stop{height:160vh}
+.stop{height:135vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:84px 0 24px}
 .stage .shell{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,110px);align-items:center}
 .stop:nth-child(even) .poster{order:2}
@@ -147,7 +147,7 @@ textarea{min-height:110px;resize:vertical}
   #menuBtn{display:inline-flex}
   .hero{padding-bottom:28px}
   .hero-foot{flex-direction:column;align-items:flex-start;gap:24px}
-  .stop{height:145vh}
+  .stop{height:125vh}
   .stage{padding:80px 0 16px}
   .stage .shell{grid-template-columns:1fr;gap:20px}
   .stop:nth-child(even) .poster{order:0}
@@ -310,7 +310,10 @@ const PRODUCTS = [
   {id:15,cat:'Jasa',title:'Landing Page Usaha dan Undangan Acara/Meeting',price:149000,img:'landingpage.jpeg',desc:'Satu halaman web untuk usaha, atau undangan acara dan meeting. Rapi di HP dan laptop, dengan tombol WhatsApp untuk order atau konfirmasi hadir. Belum termasuk domain.'},
   {id:16,cat:'Jasa',title:'Audit Profil Instagram',price:49000,img:'auditig.jpeg',desc:'Bio, foto profil, sorotan, dan tampilan feed dicek, lalu kamu dapat daftar perbaikan. Cukup username, tanpa password.'},
   {id:17,cat:'Tools',title:'Rekap Order Otomatis',price:75000,img:'rekaporder.jpeg',desc:'Form order yang datanya masuk sendiri ke Google Sheets milikmu, dengan notifikasi ke Telegram. Dipasangkan sampai jalan.'},
-  {id:18,cat:'Tools',title:'Menu Digital Pakai QR',price:59000,img:'menuqr.jpeg',desc:'Halaman menu untuk warung, kafe, atau katering yang dibuka lewat scan QR. Kamu dapat file QR siap cetak.'}
+  {id:18,cat:'Tools',title:'Menu Digital Pakai QR',price:59000,img:'menuqr.jpeg',desc:'Halaman menu untuk warung, kafe, atau katering yang dibuka lewat scan QR. Kamu dapat file QR siap cetak.'},
+  {id:25,cat:'Tools',title:'Laporan Unfollower Bulanan',price:25000,img:'unfollowbulanan.jpeg',desc:'Dua file JSON dari akunmu, bulan lalu dan sekarang, dibandingkan untuk melihat siapa yang berhenti follow. Tanpa password.'},
+  {id:26,cat:'Jasa',title:'Bot Balas DM Instagram',price:129000,img:'botdm.jpeg',desc:'Bot yang menjawab pertanyaan umum di DM, seperti harga dan cara order, lalu meneruskan ke admin bila perlu. Untuk akun bisnis atau kreator.'},
+  {id:27,cat:'Jasa',title:'Cek Akun Influencer Sebelum Endorse',price:40000,img:'cekendorse.jpeg',desc:'Followers akun publik influencer dicek dengan scoring, supaya kamu tahu perkiraan akun fake/bot sebelum bayar endorse. Untuk 1 akun.'}
 ];
 const REVIEWS = [
   {name:'Pembeli',avatar:'avatar.svg',rating:4,text:'good job'},
