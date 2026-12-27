@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tudor Dig.Stuff">
 <meta property="og:title" content="Tudor Dig.Stuff | Tools dan jasa digital">
-<meta property="og:description" content="Tools Instagram, landing page, chatbot, cek keamanan website, dan e-book cyber security">
+<meta property="og:description" content="Tools Instagram, landing page, chatbot, bot booking, dan template website portofolio">
 <meta property="og:url" content="https://dig.store.gunungkebun.com/">
 <meta property="og:image" content="https://dig.store.gunungkebun.com/pratinjau.jpg">
 <meta property="og:image:width" content="1200">
@@ -327,12 +327,14 @@ const WA = '6282125017327';
 const PRODUCTS = [
   {id:4,cat:'Tools',title:'Cek Non-Followback akun ig',price:10000,img:'Cekunfoll.jpeg',desc:'Cari tahu siapa aja yang nggak follow balik kamu, cukup pakai file JSON yang di-import dari akunmu'},
   {id:13,cat:'Jasa',title:'Membuat Chat Bot CS AI',price:99000,img:'chatbotimg.jpeg',desc:'Chatbot AI buat jadi CS online di bisnis atau komunitasmu, jadi chat yang masuk ada yang balas, bisa pakai GPT, Gemini, atau yang lain, prosesnya 1 on 1 (private) atau lewat Zoom'},
+  {id:35,cat:'Jasa',title:'Perawatan Chat Bot Bulanan',price:49000,per:'bulan',img:'rawatbot.jpeg',desc:'Harga berubah, stok ganti, atau ada pertanyaan baru? Kabari aja, nanti jawaban bot-mu yang diperbarui, jadi kamu nggak perlu ngutak-ngatik sendiri'},
+  {id:34,cat:'Jasa',title:'Bot Booking WhatsApp',price:149000,img:'botbooking.jpeg',desc:'Buat salon, barbershop, atau bengkel, pelanggan tinggal chat buat pilih jadwal dan bot yang catat, jadi nggak ada lagi janji yang kelupaan atau bentrok'},
   {id:12,cat:'Jasa',also:'Keamanan',title:'Mencari akun Fake/bot difollowers Instagrammu',price:35000,img:'akunbot.jpeg',desc:'Followers banyak tapi curiga isinya bot? Sini dicek dulu, caranya lewat akun kedua yang dipakai buat lihat akun targetnya'},
   {id:29,cat:'Jasa',also:'Keamanan',title:'Cek Keamanan Dasar Website',price:49000,img:'cekweb.jpeg',desc:'Penasaran situsmu udah aman atau belum? Dicek dulu bagian dasarnya, nanti kamu dapat catatan apa aja yang perlu dibenerin, cuma dikerjakan kalau ada izin tertulis dari pemilik situsnya'},
   {id:31,cat:'Jasa',also:'Keamanan',title:'Perbaikan Hasil Cek Website',price:39000,img:'perbaikanweb.jpeg',desc:'Situsmu udah dicek dan ada yang perlu dibenerin? Sini dibantu beresin sesuai catatannya, buat 1 situs milikmu sendiri, kalau ada yang berat dibahas dulu di chat sebelum dikerjakan'},
   {id:33,cat:'Tools',also:'Keamanan',title:'Backup Website Otomatis',price:49000,img:'backupweb.jpeg',desc:'Takut situsmu tiba-tiba error atau datanya hilang? Dipasangin backup yang jalan sendiri sesuai jadwal, jadi kamu punya salinan yang bisa dibalikin, buat 1 situs'},
-  {id:30,cat:'Belajar',also:'Keamanan',title:'E-book Cyber Security untuk Pemula',price:39000,img:'ebookcyber.jpeg',desc:'Mau paham cyber security tapi bingung mulai dari mana? E-book ini buat kamu yang benar-benar baru mulai, filenya dikirim lewat WhatsApp'},
   {id:15,cat:'Jasa',title:'Landing Page untuk Bisnis & Acara',price:149000,img:'landingpage.jpeg',desc:'Punya bisnis atau mau bikin acara? Semua infonya ditaruh di satu halaman web yang enak dibuka di HP dan laptop, ada tombol WhatsApp buat order atau konfirmasi hadir (domain belum termasuk)'},
+  {id:36,cat:'Tools',title:'Template Website Portofolio',price:49000,img:'portofolio.jpeg',desc:'Mau kelihatan lebih niat pas ngelamar kerja atau cari klien? Tinggal ganti foto, teks, dan karyamu di template ini, cocok buat mahasiswa dan pelamar kerja (domain belum termasuk)'},
   {id:17,cat:'Tools',title:'Rekap Order Otomatis',price:75000,img:'rekaporder.jpeg',desc:'Nggak perlu lagi nyatet order satu-satu, pembeli tinggal isi form dan datanya langsung masuk ke Google Sheets kamu, ada notifikasi ke Telegram juga, dipasangin sampai jalan'},
   {id:18,cat:'Tools',title:'Menu Digital Pakai QR',price:59000,img:'menuqr.jpeg',desc:'Buat warung, kafe, atau katering, pelanggan tinggal scan QR dan menunya langsung kebuka, file QR-nya udah siap cetak'},
   {id:26,cat:'Jasa',title:'Bot Balas DM Instagram',price:129000,img:'botdm.jpeg',desc:'Capek jawab harga dan cara order terus di DM? Biar bot yang balas, kalau ada yang perlu dijawab orang baru diterusin ke admin, cocok buat akun bisnis atau kreator'},
@@ -341,12 +343,14 @@ const PRODUCTS = [
 const KEYS = {
   4:'instagram unfollow unfollowers followers following',
   13:'bot otomatis customer service admin artificial intelligence whatsapp',
+  34:'chatbot otomatis jadwal reservasi janji antrian appointment',
+  35:'chatbot maintenance update rawat langganan admin',
+  36:'web situs cv resume lamaran kerja landing page portfolio freelancer edukasi informatika',
   12:'instagram followers palsu robot keamanan security penipuan scam',
   29:'https web situs security cyber siber aman hacker pentest audit celah ssl',
   31:'web situs security cyber siber aman perbaiki benerin fix error celah ssl https',
   32:'chatbot moderasi admin komunitas security cyber siber aman phishing penipuan scam',
   33:'web situs security cyber siber aman cadangan restore pulihkan data',
-  30:'ebook buku belajar edukasi pengetahuan materi panduan keamanan siber aman hacker hacking phishing penipuan scam informatika',
   15:'website web situs undangan online company profile',
   17:'pesanan catat spreadsheet excel google sheets form',
   18:'qr code barcode restoran cafe kafe website',
@@ -366,6 +370,7 @@ const PROOFS = ['bukti1.jpeg','bukti2.jpeg','bukti3.jpeg'];
 
 const $ = id => document.getElementById(id);
 const rp = n => 'Rp ' + n.toLocaleString('id-ID');
+const harga = p => rp(p.price) + (p.per ? ' / ' + p.per : '');
 const find = id => PRODUCTS.find(p => p.id === id);
 const cats = p => p.also ? [p.cat, p.also] : [p.cat];
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -376,7 +381,7 @@ $('journey').innerHTML = PRODUCTS.map((p,i) => `
     <div class="pitch">
       <h2>${p.title}</h2>
       <p>${p.desc}</p>
-      <div class="price">${rp(p.price)}</div>
+      <div class="price">${harga(p)}</div>
       <div class="row">
         <button class="btn" data-buy="${p.id}"><i class="fa-brands fa-whatsapp"></i> Beli</button>
         <button class="btn quiet" data-add="${p.id}"><i class="fa-solid fa-cart-plus"></i> Keranjang</button>
@@ -392,7 +397,7 @@ function renderList(cat){
     <article class="item">
       <img src="${p.img}" alt="">
       <div><h3><button data-detail="${p.id}" style="padding:0;text-align:left;font-weight:600">${p.title}</button></h3><span>${cats(p).join(', ')}</span></div>
-      <div class="price">${rp(p.price)}</div>
+      <div class="price">${harga(p)}</div>
       <button class="pill icon" data-add="${p.id}" aria-label="Tambah ${p.title} ke keranjang"><i class="fa-solid fa-plus"></i></button>
     </article>`).join('');
 }
@@ -442,7 +447,7 @@ function renderCart(){
   $('cartCount').hidden = !n;
   $('cartTotal').textContent = rp(cartSum());
   $('cartItems').innerHTML = cart.length ? cart.map(i => { const p = find(i.id); return `
-    <div class="ci"><img src="${p.img}" alt=""><div><b>${p.title}</b><small>${rp(p.price)}</small>
+    <div class="ci"><img src="${p.img}" alt=""><div><b>${p.title}</b><small>${harga(p)}</small>
       <div class="qty"><button data-qty="-1" data-id="${p.id}" aria-label="Kurangi"><i class="fa-solid fa-minus"></i></button><span>${i.qty}</span><button data-qty="1" data-id="${p.id}" aria-label="Tambah"><i class="fa-solid fa-plus"></i></button></div></div>
       <button data-remove="${p.id}" aria-label="Hapus ${p.title}"><i class="fa-solid fa-trash"></i></button></div>`; }).join('')
     : '<p class="empty">Keranjang masih kosong, pilih produk dari katalog</p>';
@@ -453,7 +458,7 @@ function openProduct(id){
   const p = find(id);
   $('productBox').innerHTML = `<img class="shot" src="${p.img}" alt="Poster ${p.title}"><div class="pad">
     <div class="dhead" style="margin:0"><h2>${p.title}</h2><button class="pill icon" data-close aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button></div>
-    <p>${p.desc}</p><div class="buybar"><div class="price">${rp(p.price)}</div>
+    <p>${p.desc}</p><div class="buybar"><div class="price">${harga(p)}</div>
     <div class="row"><button class="btn" data-buy="${p.id}"><i class="fa-brands fa-whatsapp"></i> Beli</button>
     <button class="btn quiet" data-add="${p.id}"><i class="fa-solid fa-cart-plus"></i> Keranjang</button>
     <button class="btn quiet" data-share="${p.id}" aria-label="Bagikan produk"><i class="fa-solid fa-share-nodes"></i></button></div></div></div>`;
@@ -474,7 +479,7 @@ function search(q){
   });
   const best = Math.max(...scored.map(s => s.n));
   const hits = words.length && !best ? [] : scored.filter(s => s.n === best).map(s => s.p);
-  $('hits').innerHTML = hits.map(p => `<button class="hit" data-detail="${p.id}"><img src="${p.img}" alt=""><span>${p.title}<small>${rp(p.price)}</small></span></button>`).join('')
+  $('hits').innerHTML = hits.map(p => `<button class="hit" data-detail="${p.id}"><img src="${p.img}" alt=""><span>${p.title}<small>${harga(p)}</small></span></button>`).join('')
     || '<p class="empty">Tidak ada produk yang cocok, coba kata lain</p>';
 }
 $('searchInput').addEventListener('input', e => search(e.target.value));
@@ -491,7 +496,7 @@ document.addEventListener('click', e => {
   if(d.cat) renderList(d.cat);
   if(d.detail) openProduct(+d.detail);
   if(d.share) share(+d.share);
-  if(d.buy){ const p = find(+d.buy); wa(`Halo, saya mau beli produk: ${p.title} (${rp(p.price)})`); }
+  if(d.buy){ const p = find(+d.buy); wa(`Halo, saya mau beli produk: ${p.title} (${harga(p)})`); }
   if(d.add){
     const it = cart.find(i => i.id === +d.add);
     it ? it.qty++ : cart.push({id:+d.add, qty:1});
