@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id" data-warna="biru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contoh template portofolio | Tudor Dig.Stuff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gaya.css">
+<meta name="description" content="Saya bikin aplikasi web kecil yang membereskan urusan sehari-hari, dari antrean klinik sampai uang kas kelas"><meta name="robots" content="noindex"><style>.pita{background:#16050a;color:#f4eef0;text-align:center;padding:12px 20px;font-size:15px}.pita a{font-weight:600;margin-left:8px;text-underline-offset:4px;white-space:nowrap}</style></head>
+<body><p class="pita">Ini contoh template, orang dan karyanya fiktif <a href="../?p=36">Pesan template ini</a></p>
+<div id="halaman">
+  <header class="depan">
+    <div class="lebar">
+      <div class="sapa">
+        <h1>Nara Wibisana</h1>
+        <p class="kalimat">Saya bikin aplikasi web kecil yang membereskan urusan sehari-hari, dari antrean klinik sampai uang kas kelas</p>
+        <div class="baris"><a class="tombol" href="#kontak" rel="noopener" data-kontak="">Chat di WhatsApp</a><a class="tautan" href="#karya">Lihat karya</a></div>
+      </div>
+      <div class="gantungan">
+        <button class="ayun" type="button" aria-label="Goyangkan kartu nama">
+          <span class="tali"></span><span class="kait"></span>
+          <span class="kartu">
+            <span class="lubang"></span>
+            <img src="foto/profil.jpg" alt="Foto Nara Wibisana">
+            <span class="nama">Nara Wibisana</span>
+            <span class="peran">Mahasiswa Teknik Informatika</span>
+            <span class="status">Terbuka untuk magang mulai Februari</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="lebar" id="karya"><h2>Karya</h2><div class="rak">
+      <button class="karya" type="button" data-buka="karya-0">
+        <img src="foto/karya-1.jpg" alt="Tampilan Antre Klinik">
+        <span class="judul">Antre Klinik</span><span class="jenis">Aplikasi web, 2026</span>
+        <span class="ringkas">Pasien ambil nomor dari rumah dan datang saat gilirannya sudah dekat</span>
+      </button>
+      <button class="karya" type="button" data-buka="karya-1">
+        <img src="foto/karya-2.jpg" alt="Tampilan Kas Kelas" loading="lazy">
+        <span class="judul">Kas Kelas</span><span class="jenis">Bot Telegram, 2025</span>
+        <span class="ringkas">Bendahara cukup kirim chat, catatan kas langsung rapi</span>
+      </button>
+      <button class="karya" type="button" data-buka="karya-2">
+        <img src="foto/karya-3.jpg" alt="Tampilan Peta Kos" loading="lazy">
+        <span class="judul">Peta Kos</span><span class="jenis">Visualisasi data, 2025</span>
+        <span class="ringkas">Bandingkan harga kos dan jarak jalan kaki ke kampus dalam satu peta</span>
+      </button></div></section>
+    <section class="tentang"><div class="lebar"><h2>Tentang saya</h2><p>Semester enam di Bandung. Paling senang ngobrol dulu sama orang yang bakal pakai aplikasinya, baru buka laptop. Di luar kuliah saya mengajar dasar pemrograman untuk adik tingkat tiap Sabtu.</p></div></section>
+    <section class="lebar dua">
+      <div><h2>Pengalaman</h2><ul class="jalan"><li><span class="waktu">2025 sampai sekarang</span><div><h3>Asisten praktikum</h3><p class="tempat">Lab Pemrograman Dasar</p><p>Mendampingi 30 mahasiswa tiap minggu dan menyusun soal latihan</p></div></li><li><span class="waktu">2024</span><div><h3>Koordinator web</h3><p class="tempat">Himpunan Mahasiswa Informatika</p><p>Mengurus situs himpunan dan pendaftaran acara</p></div></li><li><span class="waktu">2023 sampai sekarang</span><div><h3>S1 Teknik Informatika</h3><p class="tempat">Universitas Contoh, Bandung</p></div></li></ul></div>
+      <div><h2>Keahlian</h2><dl class="bisa"><dt>Sering dipakai</dt><dd>JavaScript, PHP, Laravel, MySQL</dd><dt>Pernah dipakai</dt><dd>Python, Leaflet, Figma</dd><dt>Bahasa</dt><dd>Indonesia, Inggris</dd></dl></div>
+    </section>
+  </main>
+  <footer id="kontak"><div class="lebar">
+    <h2>Mau ngobrol soal kerjaan?</h2>
+    <a class="surel" href="#kontak" data-kontak="">nara@example.com</a>
+    <div class="baris"><a href="#kontak" rel="noopener" data-kontak="">WhatsApp</a><a href="#kontak" rel="noopener" data-kontak="">GitHub</a></div>
+  </div></footer>
+  <dialog id="karya-0" aria-labelledby="jk-0"><div class="lembar">
+    <button class="tutup" type="button" data-tutup="">Tutup</button>
+    <img src="foto/karya-1.jpg" alt="" loading="lazy">
+    <h2 id="jk-0">Antre Klinik</h2><p class="jenis">Aplikasi web, 2026</p>
+    <h3>Masalahnya</h3><p>Ruang tunggu klinik dekat kampus selalu penuh dari jam enam pagi karena nomor antrean cuma dibagikan di tempat.</p><h3>Yang saya kerjakan</h3><p>Saya wawancara petugas dan pasien, merancang alurnya, lalu membangun aplikasinya dengan Laravel dan MySQL.</p><h3>Hasilnya</h3><p>Dipakai uji coba dua minggu di satu klinik. Petugas nggak perlu lagi memanggil nomor satu-satu.</p>
+    
+  </div></dialog><dialog id="karya-1" aria-labelledby="jk-1"><div class="lembar">
+    <button class="tutup" type="button" data-tutup="">Tutup</button>
+    <img src="foto/karya-2.jpg" alt="" loading="lazy">
+    <h2 id="jk-1">Kas Kelas</h2><p class="jenis">Bot Telegram, 2025</p>
+    <h3>Masalahnya</h3><p>Catatan kas kelas tersebar di chat dan buku, jadi susah tahu siapa yang belum bayar.</p><h3>Yang saya kerjakan</h3><p>Bot dengan Python yang membaca pesan singkat, mencatatnya ke Google Sheets, dan mengirim rekap tiap Jumat.</p><h3>Hasilnya</h3><p>Dipakai di kelas sendiri selama satu semester.</p>
+    
+  </div></dialog><dialog id="karya-2" aria-labelledby="jk-2"><div class="lembar">
+    <button class="tutup" type="button" data-tutup="">Tutup</button>
+    <img src="foto/karya-3.jpg" alt="" loading="lazy">
+    <h2 id="jk-2">Peta Kos</h2><p class="jenis">Visualisasi data, 2025</p>
+    <h3>Masalahnya</h3><p>Mahasiswa baru sering memilih kos tanpa tahu jarak sebenarnya ke gedung kuliah.</p><h3>Yang saya kerjakan</h3><p>Mengumpulkan data kos bareng tiga teman, lalu menampilkannya di peta interaktif dengan Leaflet.</p><h3>Hasilnya</h3><p>Jadi proyek akhir mata kuliah Visualisasi Data.</p>
+    
+  </div></dialog></div>
+
+
+
+
+
+<script src="gerak.js"></script></body></html>
