@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tudor Dig.Stuff">
 <meta property="og:title" content="Tudor Dig.Stuff | Tools dan jasa digital">
-<meta property="og:description" content="Tools Instagram, landing page, chatbot, bot booking, dan template website portofolio">
+<meta property="og:description" content="Tools Instagram, landing page, chatbot, bot booking, dan backup website">
 <meta property="og:url" content="https://dig.store.gunungkebun.com/">
 <meta property="og:image" content="https://dig.store.gunungkebun.com/pratinjau.jpg">
 <meta property="og:image:width" content="1200">
@@ -135,7 +135,6 @@ dialog::backdrop{background:rgba(10,2,5,.76)}
 #productDlg h2{font-size:19px}
 #productDlg .buybar{position:sticky;bottom:0;background:#210910;margin:0 -24px -24px;padding:12px 24px 20px}
 #productDlg .price{margin-bottom:12px}
-.contoh{color:var(--ice);font-weight:600;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 #cartDlg{margin:0 0 0 auto;height:100vh;height:100dvh;max-height:none;width:min(410px,100vw);max-width:none;border-width:0 0 0 1px}
 #cartDlg[open]{display:flex;flex-direction:column}
 #cartItems{flex:1;overflow:auto;padding:0 24px}
@@ -335,7 +334,6 @@ const PRODUCTS = [
   {id:31,cat:'Jasa',also:'Keamanan',title:'Perbaikan Hasil Cek Website',price:39000,img:'perbaikanweb.jpeg',desc:'Situsmu udah dicek dan ada yang perlu dibenerin? Sini dibantu beresin sesuai catatannya, buat 1 situs milikmu sendiri, kalau ada yang berat dibahas dulu di chat sebelum dikerjakan'},
   {id:33,cat:'Tools',also:'Keamanan',title:'Backup Website Otomatis',price:49000,img:'backupweb.jpeg',desc:'Takut situsmu tiba-tiba error atau datanya hilang? Dipasangin backup yang jalan sendiri sesuai jadwal, jadi kamu punya salinan yang bisa dibalikin, buat 1 situs'},
   {id:15,cat:'Jasa',title:'Landing Page untuk Bisnis & Acara',price:149000,img:'landingpage.jpeg',desc:'Punya bisnis atau mau bikin acara? Semua infonya ditaruh di satu halaman web yang enak dibuka di HP dan laptop, ada tombol WhatsApp buat order atau konfirmasi hadir (domain belum termasuk)'},
-  {id:36,cat:'Tools',title:'Template Website Portofolio',price:49000,img:'portofolio.jpeg',demo:'contoh-portofolio/',desc:'Mau kelihatan lebih niat pas ngelamar kerja atau cari klien? Tinggal ganti foto, teks, dan karyamu di template ini, cocok buat mahasiswa dan pelamar kerja (domain belum termasuk)'},
   {id:17,cat:'Tools',title:'Rekap Order Otomatis',price:75000,img:'rekaporder.jpeg',desc:'Nggak perlu lagi nyatet order satu-satu, pembeli tinggal isi form dan datanya langsung masuk ke Google Sheets kamu, ada notifikasi ke Telegram juga, dipasangin sampai jalan'},
   {id:18,cat:'Tools',title:'Menu Digital Pakai QR',price:59000,img:'menuqr.jpeg',desc:'Buat warung, kafe, atau katering, pelanggan tinggal scan QR dan menunya langsung kebuka, file QR-nya udah siap cetak'},
   {id:26,cat:'Jasa',title:'Bot Balas DM Instagram',price:129000,img:'botdm.jpeg',desc:'Capek jawab harga dan cara order terus di DM? Biar bot yang balas, kalau ada yang perlu dijawab orang baru diterusin ke admin, cocok buat akun bisnis atau kreator'},
@@ -346,7 +344,6 @@ const KEYS = {
   13:'bot otomatis customer service admin artificial intelligence whatsapp',
   34:'chatbot otomatis jadwal reservasi janji antrian appointment',
   35:'chatbot maintenance update rawat langganan admin',
-  36:'web situs cv resume lamaran kerja landing page portfolio freelancer edukasi informatika',
   12:'instagram followers palsu robot keamanan security penipuan scam',
   29:'https web situs security cyber siber aman hacker pentest audit celah ssl',
   31:'web situs security cyber siber aman perbaiki benerin fix error celah ssl https',
@@ -372,7 +369,6 @@ const PROOFS = ['bukti1.jpeg','bukti2.jpeg','bukti3.jpeg'];
 const $ = id => document.getElementById(id);
 const rp = n => 'Rp ' + n.toLocaleString('id-ID');
 const harga = p => rp(p.price) + (p.per ? ' / ' + p.per : '');
-const contoh = p => p.demo ? ` <a class="contoh" href="${p.demo}" target="_blank" rel="noopener">Lihat contohnya</a>` : '';
 const find = id => PRODUCTS.find(p => p.id === id);
 const cats = p => p.also ? [p.cat, p.also] : [p.cat];
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -382,7 +378,7 @@ $('journey').innerHTML = PRODUCTS.map((p,i) => `
     <button class="poster" data-detail="${p.id}" aria-label="Lihat detail ${p.title}"><img src="${p.img}" alt="Poster ${p.title}"></button>
     <div class="pitch">
       <h2>${p.title}</h2>
-      <p>${p.desc}${contoh(p)}</p>
+      <p>${p.desc}</p>
       <div class="price">${harga(p)}</div>
       <div class="row">
         <button class="btn" data-buy="${p.id}"><i class="fa-brands fa-whatsapp"></i> Beli</button>
@@ -460,7 +456,7 @@ function openProduct(id){
   const p = find(id);
   $('productBox').innerHTML = `<img class="shot" src="${p.img}" alt="Poster ${p.title}"><div class="pad">
     <div class="dhead" style="margin:0"><h2>${p.title}</h2><button class="pill icon" data-close aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button></div>
-    <p>${p.desc}${contoh(p)}</p><div class="buybar"><div class="price">${harga(p)}</div>
+    <p>${p.desc}</p><div class="buybar"><div class="price">${harga(p)}</div>
     <div class="row"><button class="btn" data-buy="${p.id}"><i class="fa-brands fa-whatsapp"></i> Beli</button>
     <button class="btn quiet" data-add="${p.id}"><i class="fa-solid fa-cart-plus"></i> Keranjang</button>
     <button class="btn quiet" data-share="${p.id}" aria-label="Bagikan produk"><i class="fa-solid fa-share-nodes"></i></button></div></div></div>`;
