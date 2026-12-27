@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tudor Dig.Stuff | Tools dan jasa digital</title>
 <meta name="description" content="Tools Instagram, landing page, menu digital QR, rekap order otomatis, dan chatbot CS untuk usahamu">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tudor Dig.Stuff">
+<meta property="og:title" content="Tudor Dig.Stuff | Tools dan jasa digital">
+<meta property="og:description" content="Tools Instagram, landing page, chatbot, cek keamanan website, dan e-book cyber security">
+<meta property="og:url" content="https://dig.store.gunungkebun.com/">
+<meta property="og:image" content="https://dig.store.gunungkebun.com/pratinjau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#16050a">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -121,9 +130,11 @@ dialog::backdrop{background:rgba(10,2,5,.76)}
 .pad{padding:24px}
 .dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
 .dhead h2{font-size:18px}
-#productDlg .shot{width:100%;max-height:46vh;object-fit:contain;background:#12040a}
+#productDlg .shot{width:100%;max-height:38vh;object-fit:contain;background:#12040a}
 #productDlg p{margin:12px 0 16px}
 #productDlg h2{font-size:19px}
+#productDlg .buybar{position:sticky;bottom:0;background:#210910;margin:0 -24px -24px;padding:12px 24px 20px}
+#productDlg .price{margin-bottom:12px}
 #cartDlg{margin:0 0 0 auto;height:100vh;height:100dvh;max-height:none;width:min(410px,100vw);max-width:none;border-width:0 0 0 1px}
 #cartDlg[open]{display:flex;flex-direction:column}
 #cartItems{flex:1;overflow:auto;padding:0 24px}
@@ -167,6 +178,10 @@ textarea{min-height:110px;resize:vertical}
   .item .price{grid-column:2;grid-row:2;font-size:14px}
   .item .pill{grid-column:3;grid-row:1/3}
   .links{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  #productDlg .shot{max-height:28vh}
+  #productDlg .btn{padding:0 14px;gap:8px}
 }
 @media (max-width:420px){.btn{padding:0 18px;font-size:14px}}
 @media (max-width:820px) and (max-height:740px){
@@ -312,15 +327,25 @@ const WA = '6282125017327';
 const PRODUCTS = [
   {id:4,cat:'Tools',title:'Cek Non-Followback akun ig',price:10000,img:'Cekunfoll.jpeg',desc:'Cari tahu siapa aja yang nggak follow balik kamu, cukup pakai file JSON yang di-import dari akunmu'},
   {id:13,cat:'Jasa',title:'Membuat Chat Bot CS AI',price:99000,img:'chatbotimg.jpeg',desc:'Chatbot AI buat jadi CS online di bisnis atau komunitasmu, jadi chat yang masuk ada yang balas, bisa pakai GPT, Gemini, atau yang lain, prosesnya 1 on 1 (private) atau lewat Zoom'},
-  {id:12,cat:'Jasa',title:'Mencari akun Fake/bot difollowers Instagrammu',price:35000,img:'akunbot.jpeg',desc:'Followers banyak tapi curiga isinya bot? Sini dicek dulu, caranya lewat akun kedua yang dipakai buat lihat akun targetnya'},
+  {id:12,cat:'Jasa',also:'Keamanan',title:'Mencari akun Fake/bot difollowers Instagrammu',price:35000,img:'akunbot.jpeg',desc:'Followers banyak tapi curiga isinya bot? Sini dicek dulu, caranya lewat akun kedua yang dipakai buat lihat akun targetnya'},
+  {id:29,cat:'Jasa',also:'Keamanan',title:'Cek Keamanan Dasar Website',price:49000,img:'cekweb.jpeg',desc:'Penasaran situsmu udah aman atau belum? Dicek dulu bagian dasarnya, nanti kamu dapat catatan apa aja yang perlu dibenerin, cuma dikerjakan kalau ada izin tertulis dari pemilik situsnya'},
+  {id:30,cat:'Belajar',also:'Keamanan',title:'E-book Cyber Security untuk Pemula',price:39000,img:'ebookcyber.jpeg',desc:'Mau paham cyber security tapi bingung mulai dari mana? E-book ini buat kamu yang benar-benar baru mulai, filenya dikirim lewat WhatsApp'},
   {id:15,cat:'Jasa',title:'Landing Page untuk Bisnis & Acara',price:149000,img:'landingpage.jpeg',desc:'Punya bisnis atau mau bikin acara? Semua infonya ditaruh di satu halaman web yang enak dibuka di HP dan laptop, ada tombol WhatsApp buat order atau konfirmasi hadir (domain belum termasuk)'},
   {id:17,cat:'Tools',title:'Rekap Order Otomatis',price:75000,img:'rekaporder.jpeg',desc:'Nggak perlu lagi nyatet order satu-satu, pembeli tinggal isi form dan datanya langsung masuk ke Google Sheets kamu, ada notifikasi ke Telegram juga, dipasangin sampai jalan'},
   {id:18,cat:'Tools',title:'Menu Digital Pakai QR',price:59000,img:'menuqr.jpeg',desc:'Buat warung, kafe, atau katering, pelanggan tinggal scan QR dan menunya langsung kebuka, file QR-nya udah siap cetak'},
-  {id:25,cat:'Tools',title:'Laporan Unfollower Bulanan',price:25000,img:'unfollowbulanan.jpeg',desc:'Biar ketahuan siapa yang unfollow kamu sebulan ini, kirim file JSON akunmu yang bulan lalu dan yang sekarang, nanti dibandingin, password nggak perlu dikasih'},
-  {id:26,cat:'Jasa',title:'Bot Balas DM Instagram',price:129000,img:'botdm.jpeg',desc:'Capek jawab harga dan cara order terus di DM? Biar bot yang balas, kalau ada yang perlu dijawab orang baru diterusin ke admin, cocok buat akun bisnis atau kreator'},
-  {id:27,cat:'Jasa',title:'Cek Akun Influencer Sebelum Endorse',price:40000,img:'cekendorse.jpeg',desc:'Mau endorse tapi ragu followers-nya asli? Akun publik influencernya dicek dulu pakai scoring, jadi kamu punya gambaran berapa banyak yang fake/bot sebelum bayar (untuk 1 akun)'},
-  {id:28,cat:'Jasa',title:'Cek Toko Online Sebelum Transfer',price:20000,img:'cektoko.jpeg',desc:'Nemu barang di Instagram tapi ragu sama penjualnya? Kirim akunnya, nanti dicek ada tanda mencurigakan atau nggak, buat bahan pertimbangan ya, bukan jaminan pasti aman'}
+  {id:26,cat:'Jasa',title:'Bot Balas DM Instagram',price:129000,img:'botdm.jpeg',desc:'Capek jawab harga dan cara order terus di DM? Biar bot yang balas, kalau ada yang perlu dijawab orang baru diterusin ke admin, cocok buat akun bisnis atau kreator'}
 ];
+const KEYS = {
+  4:'instagram unfollow unfollowers followers following',
+  13:'bot otomatis customer service admin artificial intelligence whatsapp',
+  12:'instagram followers palsu robot keamanan security penipuan scam',
+  29:'https web situs security cyber siber aman hacker pentest audit celah ssl',
+  30:'ebook buku belajar edukasi pengetahuan materi panduan keamanan siber aman hacker hacking phishing penipuan scam informatika',
+  15:'website web situs undangan online company profile',
+  17:'pesanan catat spreadsheet excel google sheets form',
+  18:'qr code barcode restoran cafe kafe website',
+  26:'instagram ig chatbot otomatis auto reply balasan'
+};
 const REVIEWS = [
   {name:'Pembeli',avatar:'avatar.svg',rating:4,text:'good job'},
   {name:'saras',avatar:'avaC.svg',rating:4,text:'Good'}
@@ -336,6 +361,7 @@ const PROOFS = ['bukti1.jpeg','bukti2.jpeg','bukti3.jpeg'];
 const $ = id => document.getElementById(id);
 const rp = n => 'Rp ' + n.toLocaleString('id-ID');
 const find = id => PRODUCTS.find(p => p.id === id);
+const cats = p => p.also ? [p.cat, p.also] : [p.cat];
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 $('journey').innerHTML = PRODUCTS.map((p,i) => `
@@ -354,12 +380,12 @@ $('journey').innerHTML = PRODUCTS.map((p,i) => `
   </div></div></section>`).join('');
 
 function renderList(cat){
-  $('tabs').innerHTML = ['Semua', ...new Set(PRODUCTS.map(p => p.cat))].map(c =>
+  $('tabs').innerHTML = ['Semua', ...new Set(PRODUCTS.flatMap(cats))].map(c =>
     `<button class="pill" data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
-  $('list').innerHTML = PRODUCTS.filter(p => cat==='Semua' || p.cat===cat).map(p => `
+  $('list').innerHTML = PRODUCTS.filter(p => cat==='Semua' || cats(p).includes(cat)).map(p => `
     <article class="item">
       <img src="${p.img}" alt="">
-      <div><h3><button data-detail="${p.id}" style="padding:0;text-align:left;font-weight:600">${p.title}</button></h3><span>${p.cat}</span></div>
+      <div><h3><button data-detail="${p.id}" style="padding:0;text-align:left;font-weight:600">${p.title}</button></h3><span>${cats(p).join(', ')}</span></div>
       <div class="price">${rp(p.price)}</div>
       <button class="pill icon" data-add="${p.id}" aria-label="Tambah ${p.title} ke keranjang"><i class="fa-solid fa-plus"></i></button>
     </article>`).join('');
@@ -401,11 +427,14 @@ document.querySelectorAll('dialog').forEach(d => {
 const wa = text => window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
 
 let cart = [];
+try{ cart = JSON.parse(localStorage.getItem('keranjang') || '[]').filter(i => find(i.id) && i.qty > 0); }catch(e){}
+const cartSum = () => cart.reduce((s,i) => s+i.qty*find(i.id).price, 0);
 function renderCart(){
+  try{ localStorage.setItem('keranjang', JSON.stringify(cart)); }catch(e){}
   const n = cart.reduce((s,i) => s+i.qty, 0);
   $('cartCount').textContent = n;
   $('cartCount').hidden = !n;
-  $('cartTotal').textContent = rp(cart.reduce((s,i) => s+i.qty*find(i.id).price, 0));
+  $('cartTotal').textContent = rp(cartSum());
   $('cartItems').innerHTML = cart.length ? cart.map(i => { const p = find(i.id); return `
     <div class="ci"><img src="${p.img}" alt=""><div><b>${p.title}</b><small>${rp(p.price)}</small>
       <div class="qty"><button data-qty="-1" data-id="${p.id}" aria-label="Kurangi"><i class="fa-solid fa-minus"></i></button><span>${i.qty}</span><button data-qty="1" data-id="${p.id}" aria-label="Tambah"><i class="fa-solid fa-plus"></i></button></div></div>
@@ -418,10 +447,10 @@ function openProduct(id){
   const p = find(id);
   $('productBox').innerHTML = `<img class="shot" src="${p.img}" alt="Poster ${p.title}"><div class="pad">
     <div class="dhead" style="margin:0"><h2>${p.title}</h2><button class="pill icon" data-close aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button></div>
-    <p>${p.desc}</p><div class="price">${rp(p.price)}</div>
+    <p>${p.desc}</p><div class="buybar"><div class="price">${rp(p.price)}</div>
     <div class="row"><button class="btn" data-buy="${p.id}"><i class="fa-brands fa-whatsapp"></i> Beli</button>
     <button class="btn quiet" data-add="${p.id}"><i class="fa-solid fa-cart-plus"></i> Keranjang</button>
-    <button class="btn quiet" data-share="${p.id}" aria-label="Bagikan produk"><i class="fa-solid fa-share-nodes"></i></button></div></div>`;
+    <button class="btn quiet" data-share="${p.id}" aria-label="Bagikan produk"><i class="fa-solid fa-share-nodes"></i></button></div></div></div>`;
   openDlg('productDlg');
 }
 async function share(id){
@@ -431,7 +460,14 @@ async function share(id){
   catch(e){ prompt('Salin link ini:', url); }
 }
 function search(q){
-  const hits = PRODUCTS.filter(p => (p.title+' '+p.desc).toLowerCase().includes(q.trim().toLowerCase()));
+  const flat = t => t.toLowerCase().replace(/-/g,'');
+  const words = flat(q).split(/\s+/).filter(Boolean);
+  const scored = PRODUCTS.map(p => {
+    const text = flat([p.title, p.desc, cats(p).join(' '), KEYS[p.id] || ''].join(' ')).split(/[^a-z0-9]+/);
+    return {p, n: words.filter(w => text.some(t => t.startsWith(w))).length};
+  });
+  const best = Math.max(...scored.map(s => s.n));
+  const hits = words.length && !best ? [] : scored.filter(s => s.n === best).map(s => s.p);
   $('hits').innerHTML = hits.map(p => `<button class="hit" data-detail="${p.id}"><img src="${p.img}" alt=""><span>${p.title}<small>${rp(p.price)}</small></span></button>`).join('')
     || '<p class="empty">Tidak ada produk yang cocok, coba kata lain</p>';
 }
@@ -462,7 +498,7 @@ document.addEventListener('click', e => {
 });
 $('checkoutBtn').addEventListener('click', () => {
   if(!cart.length){ $('cartDlg').close(); toast('Keranjang masih kosong'); return; }
-  wa('Halo, saya mau order:\n' + cart.map(i => `- ${find(i.id).title} x${i.qty}`).join('\n'));
+  wa('Halo, saya mau order:\n' + cart.map(i => `- ${find(i.id).title} x${i.qty} (${rp(find(i.id).price*i.qty)})`).join('\n') + `\n\nTotal: ${rp(cartSum())}`);
 });
 $('reportForm').addEventListener('submit', e => {
   e.preventDefault();
