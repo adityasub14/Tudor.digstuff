@@ -90,8 +90,6 @@ nav{display:flex;gap:8px}
 .after{background:linear-gradient(rgba(22,5,10,0),rgba(22,5,10,.93) 220px);padding:140px 0 40px}
 .block{padding:56px 0}
 .block>h2{font-size:clamp(18px,1.8vw,25px);margin-bottom:22px}
-#faq summary,#faq details p{font-size:14px}
-#faq summary{padding:16px 0}
 .tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
 .tabs [aria-pressed=true]{background:var(--ice);color:#16050a;border-color:var(--ice)}
 .item{display:grid;grid-template-columns:76px 1fr auto auto;gap:20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
@@ -115,13 +113,6 @@ nav{display:flex;gap:8px}
 .inisial{width:38px;height:38px;border-radius:50%;background:var(--wine);border:1px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:15px}
 .utuh{white-space:nowrap}
 .stars{color:var(--sand);display:block}
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:center}
-summary::-webkit-details-marker{display:none}
-summary i{color:var(--ember);transition:transform .2s}
-details[open] summary i{transform:rotate(45deg)}
-details p{padding:0 40px 22px 0;max-width:70ch;color:#dccfd4}
 footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:32px;color:var(--mist);font-size:14px}
 
 dialog{color:inherit;background:#210910;border:1px solid var(--line);padding:0;max-height:90vh;max-height:90dvh;overflow:auto}
@@ -217,7 +208,6 @@ textarea{min-height:110px;resize:vertical}
     <nav id="nav">
       <a class="pill" href="#katalog">Katalog</a>
       <a class="pill" href="#review">Review</a>
-      <a class="pill" href="#faq">Cara order</a>
       <button class="pill" data-open="reportDlg">Laporkan masalah</button>
     </nav>
     <button class="pill icon" id="searchBtn" aria-label="Cari produk"><i class="fa-solid fa-magnifying-glass"></i></button>
@@ -263,11 +253,6 @@ textarea{min-height:110px;resize:vertical}
       <section class="block" id="review">
         <h2>Review</h2>
         <div class="reviews" id="reviews"></div>
-      </section>
-
-      <section class="block" id="faq">
-        <h2>FAQ dan cara order</h2>
-        <div id="faqList"></div>
       </section>
 
       <section class="block">
@@ -352,12 +337,6 @@ const REVIEWS = [
   {name:'Pembeli',rating:4,text:'good job'},
   {name:'Saras',rating:4,text:'Good'}
 ];
-const FAQS = [
-  ['Bagaimana cara order?','Pilih produk lalu tekan Beli untuk langsung ke WhatsApp, atau masukkan beberapa produk ke keranjang lalu checkout sekaligus'],
-  ['Pembayaran lewat apa?','Pembayaran diatur langsung saat chat WhatsApp setelah kamu order'],
-  ['Berapa lama pengerjaan?','Tergantung jenis pesanan, waktu pengerjaan dijelaskan saat chat WhatsApp'],
-  ['Apakah ada garansi?','Garansi dan revisi dibahas per pesanan saat chat WhatsApp']
-];
 const PROOFS = ['bukti1.jpeg','bukti2.jpeg','bukti3.jpeg'];
 
 const $ = id => document.getElementById(id);
@@ -396,8 +375,6 @@ renderList('Semua');
 $('reviews').innerHTML = REVIEWS.map(r => `
   <figure><blockquote>${r.text}</blockquote><figcaption><span class="inisial" aria-hidden="true">${r.name[0]}</span><div>${r.name}
   <span class="stars" role="img" aria-label="${r.rating} dari 5 bintang">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span></div></figcaption></figure>`).join('');
-
-$('faqList').innerHTML = FAQS.map(([q,a]) => `<details><summary>${q}<i class="fa-solid fa-plus"></i></summary><p>${a}</p></details>`).join('');
 
 $('proofSection').hidden = true;
 PROOFS.forEach(src => {
